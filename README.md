@@ -1,3 +1,7 @@
-<meta http-equiv="refresh" content="0; url=dokumentazioa/DatuBase.md" />
+# Erronka 02 - Taldea 1
 
-Si no te redirige automáticamente, [haz clic aquí para ir a la base de datos](dokumentazioa/DatuBase.md).
+Aukeratu norantz joan nahi duzun:
+
+1. **[Datu Basearen Dokumentazioa](dokumentazioa/DatuBase.html)**
+2. **[Dokumentazio Orokorra](dokumentazioa/)**
+3. **[Webgunea](webgunea/)**
