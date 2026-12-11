@@ -2,6 +2,6 @@
 
 Aukeratu norantz joan nahi duzun:
 
-1. **[Datu Basearen Dokumentazioa](dokumentazioa/DatuBase.md)**
-2. **[Dokumentazio Orokorra](dokumentazioa/)**
-3. **[Webgunea](webgunea/)**
+1. **[Datu Basearen Dokumentazioa](https://666iker.github.io/Erronka_02_Taldea1/dokumentazioa/DatuBase.html)**
+2. **[Dokumentazio Orokorra](https://666iker.github.io/Erronka_02_Taldea1/dokumentazioa/)**
+3. **[Webgunea](https://666iker.github.io/Erronka_02_Taldea1/webgunea/)**
