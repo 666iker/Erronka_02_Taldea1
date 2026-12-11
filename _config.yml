@@ -2,7 +2,7 @@ title: Erronka 2 Taldea 1
 description: froga
 theme: minima
 header_pages:
-  - README.md
+  - dokumentazioa/README.md
   - dokumentazioa/DatuBasea.md
   - markatze.md
   - digitalizazioa.md
