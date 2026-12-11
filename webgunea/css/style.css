@@ -61,10 +61,18 @@ header {
     background-color: #9b920e;
 }
 
+.txartel-taldea-sarrera{
+    display: flex; 
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 15px;
+}
+
 .txartel-taldea {
     display: flex; 
     gap: 20px;
     flex-wrap: wrap;
+    justify-content: center;
     padding-bottom: 15px;
 }
 
