@@ -3,7 +3,7 @@ description: froga
 theme: minima
 header_pages:
   - README.md
-  - DatuBasea.md
+  - dokumentazioa/DatuBasea.md
   - markatze.md
   - digitalizazioa.md
   - sareak.md
