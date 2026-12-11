@@ -1,0 +1,10 @@
+title: Erronka 2 Taldea 1
+
+theme: minima
+header_pages:
+  - dokumentazioa/README.md
+  - dokumentazioa/DatuBasea.md
+  - markatze.md
+  - digitalizazioa.md
+  - sareak.md
+  - sistemak.md
