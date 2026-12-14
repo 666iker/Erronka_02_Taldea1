@@ -19,6 +19,15 @@ header {
     border-bottom: 6px solid #d0d06f;
 }
 
+.header-inklusi {
+    background-color: #6d04a6;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 6px solid #b55ce6;
+}
+
 .menua a {
     text-decoration: none;
     color: #ffffff;
@@ -26,6 +35,19 @@ header {
 }
 
 .menua a:hover {
+    color: #000000;
+}
+
+.menua a.menua-inklusiboa {
+    color: #6d04a6;
+    font-weight: bold;
+}
+
+.header-inklusi .menua a.menua-inklusiboa {
+    color: #f3e0ff;
+}
+
+.menua a.menua-inklusiboa:hover {
     color: #000000;
 }
 
@@ -61,7 +83,7 @@ header {
     background-color: #9b920e;
 }
 
-.txartel-taldea-sarrera{
+.txartel-taldea-sarrera {
     display: flex; 
     gap: 20px;
     flex-wrap: wrap;
@@ -88,21 +110,23 @@ header {
     margin-bottom: 10px;
 }
 
-.footer {
-    text-align: center;
-    padding: 20px;
-    color: #777777;
-    margin-top: 40px;
-    border-top: 1px solid #222222;
+.txartela-inklusi {
+    background-color: #6d04a666;
+    border: 1px solid #b55ce6;
 }
 
-.genero-izenburua {
+.genero-izenburua,
+.genero-izenburua-inklusi {
     font-size: 24px;
     color: #ffffff;
     margin-top: 40px;
     margin-bottom: 25px;
-    border-left: 5px solid #88a604;
     padding-left: 12px;
+    border-left: 5px solid #88a604;
+}
+
+.genero-izenburua-inklusi {
+    border-left-color: #6d04a6;
 }
 
 .peli-irudia {
@@ -113,11 +137,69 @@ header {
     margin-bottom: 15px;
 }
 
-.genero-izenburua-inklusi {
-    font-size: 24px;
+.taula-inklusi {
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    background-color: #1e1624;
+}
+
+.taula-inklusi th,
+.taula-inklusi td {
+    border: 1px solid #6d04a6;
+    padding: 12px 15px;
+    text-align: left;
+    height: auto;
+}
+
+.taula-inklusi th {
+    background-color: #6d04a6;
     color: #ffffff;
+}
+
+.taula-inklusi a {
+    color: #d58aff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.taula-inklusi a:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #777777;
     margin-top: 40px;
-    margin-bottom: 25px;
-    border-left: 5px solid #6d04a6;
-    padding-left: 12px;
+    border-top: 1px solid #222222;
+}
+
+.formularioa {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formularioa input{
+    background-color: #121010;
+    color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    padding: 8px;
+}
+
+
+
+.formularioa textarea {
+    background-color: #121010;
+    color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    padding: 8px;
+}
+
+.txartela a {
+    color: #ffffff;
+    font-weight: bold;
 }
