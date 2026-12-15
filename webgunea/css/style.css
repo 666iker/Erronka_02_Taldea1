@@ -106,6 +106,10 @@ header {
     width: 300px;
 }
 
+.txartela:hover {
+    transform: scale(1.05);
+}
+
 .txartela h3 {
     margin-bottom: 10px;
 }
@@ -115,7 +119,19 @@ header {
     border: 1px solid #b55ce6;
 }
 
-.genero-izenburua,
+.txartela-inklusi:hover {
+    transform: scale(1.05);
+}
+
+.genero-izenburua{
+    font-size: 24px;
+    color: #ffffff;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    padding-left: 12px;
+    border-left: 5px solid #88a604;
+}
+
 .genero-izenburua-inklusi {
     font-size: 24px;
     color: #ffffff;
@@ -144,7 +160,13 @@ header {
     background-color: #1e1624;
 }
 
-.taula-inklusi th,
+.taula-inklusi th{
+    border: 1px solid #6d04a6;
+    padding: 12px 15px;
+    text-align: left;
+    height: auto;
+}
+
 .taula-inklusi td {
     border: 1px solid #6d04a6;
     padding: 12px 15px;
@@ -173,33 +195,4 @@ header {
     color: #777777;
     margin-top: 40px;
     border-top: 1px solid #222222;
-}
-
-.formularioa {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.formularioa input{
-    background-color: #121010;
-    color: #ffffff;
-    border: 1px solid #dddddd;
-    border-radius: 5px;
-    padding: 8px;
-}
-
-
-
-.formularioa textarea {
-    background-color: #121010;
-    color: #ffffff;
-    border: 1px solid #dddddd;
-    border-radius: 5px;
-    padding: 8px;
-}
-
-.txartela a {
-    color: #ffffff;
-    font-weight: bold;
 }
