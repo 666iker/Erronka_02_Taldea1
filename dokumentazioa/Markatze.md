@@ -189,8 +189,11 @@ function kalkulatuAlokairua() {
 * **Baldintza logikoak (`if / else`):** Harpidetza kalkulagailuan, erabiltzaileak eskuragarri dauden 3 prezioetako bat (`8`, `12` edo `16`) sartu duela egiaztatzen da eragiketa egin aurretik.
 * **Zenbaki osoen egiaztapena (`Number.isInteger()`):** Alokairu kalkulagailuan, `prompt()` bidez jasotako testua `Number()` bidez zenbaki bihurtzen da, eta `Number.isInteger(x)` metodoak balioa zenbaki osoa dela ziurtatzen du (zenbaki hamartarrak edo testua baztertuz).
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 9100ddee8c949a6fc87d9fc54044607088175783
 ![planakhilabete](img/planakhilabete.png)
 
 ![aukeratu](img/aukeratu.png)

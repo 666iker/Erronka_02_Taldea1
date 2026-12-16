@@ -4,7 +4,7 @@ theme: minima
 header_pages:
   - dokumentazioa/README.md
   - dokumentazioa/DatuBasea.md
-  - markatze.md
+  - dokumentazioa/Markatze.md
   - digitalizazioa.md
   - sareak.md
   - sistemak.md
