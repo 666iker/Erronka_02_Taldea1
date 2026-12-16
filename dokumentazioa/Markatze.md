@@ -33,6 +33,10 @@ Webguneak 4 HTML dokumentu lotuta ditu. Orri guztiek egitura semantiko bera part
 | `inklusiboak.html` | Inklusiboak - Stream Gune | LGTBIQ+ eta berdintasunaren inguruko 6 film berezi eta IMDb balorazioak dituen informazio-taula. |
 | `kontaktua.html` | Kontaktua eta Planak - Stream Gune | 3 harpidetza-planak (8€, 12€, 16€), film alokairuaren kalkulagailua eta *Uni Eibar-Ermua*-ko datuak. |
 
+![Index irudia](img/Index.png)
+
+![Webgune Irudia](img/Filmak.png)
+
 ### 2.2. Egitura Kodearen Adibideak
 
 #### 2.2.1. Goiburua eta Nabigazio Menua (`index.html`, `filmak.html`, `kontaktua.html`)
@@ -49,6 +53,7 @@ Orri guztietatik edozein ataletara nabigatzeko menu bera erabili da, *Inklusiboa
     </nav>
 </header>
 ```
+![header](img/header.png)
 
 #### 2.2.2. Balorazio Taula eta Kanpoko Estekak (`inklusiboak.html`)
 Zinema inklusiboko filmen datuak eta IMDb plataformarako kanpoko estekak (`target="_blank"`) egituratzeko `<table>` etiketa erabili da:
@@ -70,9 +75,7 @@ Zinema inklusiboko filmen datuak eta IMDb plataformarako kanpoko estekak (`targe
 </table>
 ```
 
-![Index irudia](img/Index.png)
-
-![Filmak irudia](img/Filmak.png)
+![tablainklu](img/tablainklu.png)
 
 ---
 
@@ -89,6 +92,8 @@ Webgunearen itxura bisuala `css/style.css` fitxategi bakarrean zentralizatu da. 
     border: 1px solid #b55ce6;
 }
 ```
+
+![txartelainklu](img/txartelainklu.png)
 
 ### 3.2. Flexbox Bidezko Kokapena
 * **Zer den:** Filmen txartelak eta planen kutxak horizontalki lerrokatzeko eta pantaila tamaina ezberdinetara egokitzeko (`flex-wrap: wrap`) Flexbox eredua erabili da.
@@ -132,16 +137,14 @@ Webgunearen itxura bisuala `css/style.css` fitxategi bakarrean zentralizatu da. 
 }
 ```
 
-### 3.5. Taularen Altuera Egokitzapena eta Klaseen Berrerabilpena
-* **Zer den:** Taulako gelaxkak (`th`, `td`) barruko edukira automatikoki egokitzeko `height: auto;` zehaztu da. Gainera, `.txartela` eta `.hasierabotoia` klaseak 4 orrietan berrerabili dira CSS kodea sinple eta errepikapenik gabe mantentzeko.
-
-![inklusiboak](img/inklusiboa.png)
-
-![taula](img/taula.png)
 
 ![Hoverefektua](img/hover.png)
 
 ![Haunditu](img/haunditu.png)
+
+### 3.5. Taularen Altuera Egokitzapena eta Klaseen Berrerabilpena
+* **Zer den:** Taulako gelaxkak (`th`, `td`) barruko edukira automatikoki egokitzeko `height: auto;` zehaztu da. Gainera, `.txartela` eta `.hasierabotoia` klaseak 4 orrietan berrerabili dira CSS kodea sinple eta errepikapenik gabe mantentzeko.
+
 ---
 
 ## 4. Funtzionalitate Interaktiboak (`js/jsfunctions.js`)
@@ -186,7 +189,7 @@ function kalkulatuAlokairua() {
 * **Baldintza logikoak (`if / else`):** Harpidetza kalkulagailuan, erabiltzaileak eskuragarri dauden 3 prezioetako bat (`8`, `12` edo `16`) sartu duela egiaztatzen da eragiketa egin aurretik.
 * **Zenbaki osoen egiaztapena (`Number.isInteger()`):** Alokairu kalkulagailuan, `prompt()` bidez jasotako testua `Number()` bidez zenbaki bihurtzen da, eta `Number.isInteger(x)` metodoak balioa zenbaki osoa dela ziurtatzen du (zenbaki hamartarrak edo testua baztertuz).
 
-> **[SARTU 4. ARGAZKIA: kontaktua.html orria eta kalkulagailuen prompt() / alert() leihoak martxan]**
+
 
 ![planakhilabete](img/planakhilabete.png)
 
