@@ -3,6 +3,7 @@
 Aukeratu norantz joan nahi duzun:
 
 1. **[Datu Basearen Dokumentazioa](https://666iker.github.io/Erronka_02_Taldea1/dokumentazioa/DatuBase.html)**
-2. **[Dokumentazio Orokorra](https://666iker.github.io/Erronka_02_Taldea1/dokumentazioa/)**
-3. **[Webgunea](https://666iker.github.io/Erronka_02_Taldea1/webgunea/index.html)**
-4. **[Sareak](https://666iker.github.io/Erronka_02_Taldea1/dokumentazioa/sarea.html)**
+2. **[Markatze Dokumentazioa](https://666iker.github.io/Erronka_02_Taldea1/dokumentazioa/markatze.html)**
+3. **[Dokumentazio Orokorra](https://666iker.github.io/Erronka_02_Taldea1/dokumentazioa/)**
+4. **[Webgunea](https://666iker.github.io/Erronka_02_Taldea1/webgunea/index.html)**
+5. **[Sareak](https://666iker.github.io/Erronka_02_Taldea1/dokumentazioa/sarea.html)**
