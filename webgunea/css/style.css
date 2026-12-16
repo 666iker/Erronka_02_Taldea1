@@ -34,10 +34,6 @@ header {
     margin-left: 20px;
 }
 
-.menua a:hover {
-    color: #000000;
-}
-
 .menua a.menua-inklusiboa {
     color: #6d04a6;
     font-weight: bold;
@@ -45,6 +41,10 @@ header {
 
 .header-inklusi .menua a.menua-inklusiboa {
     color: #f3e0ff;
+}
+
+.menua a:hover {
+    color: #000000;
 }
 
 .menua a.menua-inklusiboa:hover {

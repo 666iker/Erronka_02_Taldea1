@@ -1,30 +1,20 @@
 function kalkulatuHarpidetza() {
-    var plana = prompt("Aukeratu plana (1, 2 edo 3):\n1 - Oinarrizkoa (8€)\n2 - Estandarra (12€)\n3 - Premium (16€)");
-    var hilabeteak = Number(prompt("Zenbat hilabete nahi dituzu?"));
-    var guztira = 0;
+    var plana = prompt("Aukeratu plana (8, 12 edo 16):\n8 - Oinarrizkoa\n12 - Estandarra\n16 - Premium");
+    var hilabeteak = prompt("Zenbat hilabete nahi dituzu?");
 
-    if (plana == "1") {
-        guztira = 8 * hilabeteak;
-        alert("Prezio totala: " + guztira + " €");
-    } else if (plana == "2") {
-        guztira = 12 * hilabeteak;
-        alert("Prezio totala: " + guztira + " €");
-    } else if (plana == "3") {
-        guztira = 16 * hilabeteak;
-        alert("Prezio totala: " + guztira + " €");
+    if (plana == 8 || plana == 12 || plana == 16) {
+        alert("Prezio totala: " + (plana * hilabeteak) + " €");
     } else {
-        alert("Errorea: 1, 2 edo 3 aukeratu behar duzu.");
+        alert("Errorea: 8, 12 edo 16 idatzi behar duzu.");
     }
 }
 
 function kalkulatuAlokairua() {
     var x = Number(prompt("Zenbat egun (x) alokatu nahi duzu filma?"));
-    var y = 0;
 
     if (Number.isInteger(x)) {
-        y = x * x + x + 2;
-        alert("Filmaren prezioa: " + y + " €");
+        alert("Filmaren prezioa: " + (x * x + x + 2) + " €");
     } else {
         alert("Errorea: Zenbaki oso bat sartu behar duzu.");
     }
-} 
+}
