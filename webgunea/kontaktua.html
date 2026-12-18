@@ -4,27 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kontaktua eta Planak - Stream Gune</title>
+    <!-- CSS lotura -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+    <!-- Headerra eta menua -->
     <header class="Header">
         <h1 class="titulo-web">Stream Gune</h1>
         <nav class="menua">
             <a href="index.html">Hasiera</a>
-            <a href="filmak.html">Filmak</a>
+            <a href="filmak.html">Katalogoa</a>
             <a href="inklusiboak.html" class="menua-inklusiboa">Inklusiboak</a>
             <a href="kontaktua.html">Kontaktua</a>
         </nav>
     </header>
 
     <main class="main-content">
+        <!-- Horriko azalpena -->
         <section class="hasiera">
             <h2>Planak, Alokairuak eta Kontaktua</h2>
-            <p>Aukeratu zure harpidetza plana, kalkulatu film baten alokairua edo jarri gurekin harremanetan.</p>
+            <p>Aukeratu zure harpidetza plana, kalkulatu film edo telesail baten alokairua edo jarri gurekin harremanetan.</p>
         </section>
 
-        <!-- 1. LOS 3 PLANES DE SUSCRIPCIÓN EN GRANDE -->
+        <!-- 3 Suskripzio planak -->
         <h2 class="genero-izenburua">1. Harpidetza Planak</h2>
         <section class="txartel-taldea">
             <div class="txartela">
@@ -33,7 +36,7 @@
                 <br>
                 <p>• HD kalitatea</p>
                 <p>• Pantaila 1 aldi berean</p>
-                <p>• Katalogo orokorra</p>
+                <p>• Film eta telesail katalogo orokorra</p>
                 <br><br>
                 <a href="#" onclick="kalkulatuHarpidetza()" class="hasierabotoia">KALKULATU PREZIOA</a>
             </div>
@@ -55,42 +58,51 @@
                 <br>
                 <p>• 4K Ultra HD kalitatea</p>
                 <p>• 4 pantaila aldi berean</p>
-                <p>• Zinema inklusiboko estreinaldiak</p>
+                <p>• Eduki inklusiboko estreinaldiak</p>
                 <br><br>
                 <a href="#" onclick="kalkulatuHarpidetza()" class="hasierabotoia">KALKULATU PREZIOA</a>
             </div>
         </section>
 
-        <!-- 2. ALQUILER DE PELÍCULAS Y DATOS DE CONTACTO -->
-        <h2 class="genero-izenburua">2. Film Alokairua eta Kontaktua</h2>
+        <!-- Alokairu kalkulagailua eta Gure datuak -->
+        <h2 class="genero-izenburua">2. Film eta Telesail Alokairua eta Kontaktua</h2>
         <section class="txartel-taldea">
+            <!-- Alokatzeko botoian JS -->
             <div class="txartela">
-                <h3>Film Alokairu Kalkulagailua</h3>
-                <p>Ez baduzu harpidetzarik nahi, film solteak alokatu ditzakezu egun batzuetarako.</p>
+                <h3>Alokairu Kalkulagailua</h3>
+                <p>Ez baduzu harpidetzarik nahi, film eta telesail solteak alokatu ditzakezu egun batzuetarako.</p>
                 <br>
                 <p>• Sartu alokairu egun kopurua</p>
                 <p>• Kalkulatu kostua automatikoki</p>
-                <br><br>
-                <a href="#" onclick="kalkulatuAlokairua()" class="hasierabotoia">KALKULATU ALOKAIRUA</a>
+                <br>
+                <br>
+                <a href="#" onclick="alokatuFilma()" class="hasierabotoia">ALOKATU FILMA</a>
+                <br>
+                <br>
+                <br>
+                <a href="#" onclick="alokatuTelesaila()" class="hasierabotoia">ALOKATU TELESAILA</a>
             </div>
 
+            <!-- Gure datuak eta GitHubeko sarreraren esteka -->
             <div class="txartela">
                 <h3>Jarri Gurekin Harremanetan</h3>
                 <p>Zalantzarik baduzu, idatzi edo deitu lasai:</p>
                 <br>
-                <p><strong>Helbidea:</strong> Otaola Hiribidea 29, Eibar</p>
+                <p><strong>Helbidea:</strong> Bista-Eder Kalea, 6, 20600 Eibar, Gipuzkoa</p>
                 <p><strong>Emaila:</strong> inigolizarralde@streamgune.eus</p>
                 <p><strong>Telefonoa:</strong> 688 71 68 59</p>
                 <br><br>
-                <a href="https://www.unieibarermua.hezkuntza.net/" target="_blank" class="hasierabotoia">UNI EIBAR-ERMUA</a>
+                <a href="https://github.com/666iker/Erronka_02_Taldea1" target="_blank" class="hasierabotoia">GURE GITHUB</a>
             </div>
         </section>
     </main>
 
+    <!-- Foterra -->
     <footer class="footer">
         <p>2026 Stream Gune - Klaseko Proiektua (1T Webgunea)</p>
     </footer>
 
+    <!-- JS lotura -->
     <script src="js/jsfunctions.js"></script>
 
 </body>

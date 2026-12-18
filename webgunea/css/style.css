@@ -1,3 +1,4 @@
+/* WEbgunearen oinarrizko estiloak */
 * {
     margin: 0;
     padding: 0;
@@ -6,12 +7,13 @@
 }
 
 body {
-    background-color: #121010;
-    color: #ffffff;
+    background: #121010;
+    color: #fff;
 }
 
-header {
-    background-color: #c2b60e;
+/* Header (normala eta inklusiboa) */
+header, .header-inklusi {
+    background: #c2b60e;
     padding: 20px 40px;
     display: flex;
     justify-content: space-between;
@@ -20,17 +22,14 @@ header {
 }
 
 .header-inklusi {
-    background-color: #6d04a6;
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 6px solid #b55ce6;
+    background: #6d04a6;
+    border-bottom-color: #b55ce6;
 }
 
+/* Menua */
 .menua a {
     text-decoration: none;
-    color: #ffffff;
+    color: #fff;
     margin-left: 20px;
 }
 
@@ -44,16 +43,13 @@ header {
 }
 
 .menua a:hover {
-    color: #000000;
+    color: #000;
 }
 
-.menua a.menua-inklusiboa:hover {
-    color: #000000;
-}
-
+/* Eduki nagusia eta hassiera (Hainbat tokitan erabili dut hasierako estiloak berriak ez sortzeko eta gure artean ez liatzeko kodigoarkin */
 .main-content {
     padding: 40px;
-    margin: 0 auto;    
+    margin: 0 auto;
 }
 
 .hasiera {
@@ -66,13 +62,14 @@ header {
 
 .hasiera p {
     font-size: 13px;
-    color: #cccccc;
+    color: #ccc;
     margin-bottom: 20px;
 }
 
+/* Botoiak */
 .hasierabotoia {
-    background-color: #c2b60e;
-    color: #000000;
+    background: #c2b60e;
+    color: #000;
     padding: 10px 20px;
     text-decoration: none;
     border-radius: 5px;
@@ -80,30 +77,26 @@ header {
 
 .hasierabotoia:hover {
     color: #242424;
-    background-color: #9b920e;
+    background: #9b920e;
 }
 
-.txartel-taldea-sarrera {
-    display: flex; 
-    gap: 20px;
-    flex-wrap: wrap;
-    padding-bottom: 15px;
-}
-
+/* Txartelen Taldea (denak batera egoteko Flexbox) */
 .txartel-taldea {
-    display: flex; 
+    display: flex;
     gap: 20px;
     flex-wrap: wrap;
     justify-content: center;
     padding-bottom: 15px;
 }
 
+/* Txartelak eta hover */
 .txartela {
-    background-color: #c2b60ea3;
+    background: #c2b60ea3;
     padding: 20px;
     border-radius: 8px;
-    border: 1px solid #dddddd;
+    border: 1px solid #ddd;
     width: 300px;
+    transition: 0.3s;
 }
 
 .txartela:hover {
@@ -115,28 +108,15 @@ header {
 }
 
 .txartela-inklusi {
-    background-color: #6d04a666;
-    border: 1px solid #b55ce6;
+    background: #6d04a666;
+    border-color: #b55ce6;
 }
 
-.txartela-inklusi:hover {
-    transform: scale(1.05);
-}
-
-.genero-izenburua{
+/* Generoen izenburuak */
+.genero-izenburua, .genero-izenburua-inklusi {
     font-size: 24px;
-    color: #ffffff;
-    margin-top: 40px;
-    margin-bottom: 25px;
-    padding-left: 12px;
-    border-left: 5px solid #88a604;
-}
-
-.genero-izenburua-inklusi {
-    font-size: 24px;
-    color: #ffffff;
-    margin-top: 40px;
-    margin-bottom: 25px;
+    color: #fff;
+    margin: 40px 0 25px;
     padding-left: 12px;
     border-left: 5px solid #88a604;
 }
@@ -145,38 +125,31 @@ header {
     border-left-color: #6d04a6;
 }
 
+/* irudiak tamaina */
 .peli-irudia {
-    width: 100%;          
-    height: 360px;       
-    object-fit: cover;   
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
     border-radius: 5px;
     margin-bottom: 15px;
 }
 
+/* Balorazio taula inklu */
 .taula-inklusi {
     width: 100%;
-    height: auto;
     margin-top: 20px;
-    background-color: #1e1624;
+    background: #1e1624;
 }
 
-.taula-inklusi th{
+.taula-inklusi th, .taula-inklusi td {
     border: 1px solid #6d04a6;
     padding: 12px 15px;
     text-align: left;
-    height: auto;
-}
-
-.taula-inklusi td {
-    border: 1px solid #6d04a6;
-    padding: 12px 15px;
-    text-align: left;
-    height: auto;
 }
 
 .taula-inklusi th {
-    background-color: #6d04a6;
-    color: #ffffff;
+    background: #6d04a6;
+    color: #fff;
 }
 
 .taula-inklusi a {
@@ -189,10 +162,11 @@ header {
     text-decoration: underline;
 }
 
+/* Footerra */
 .footer {
     text-align: center;
     padding: 20px;
-    color: #777777;
+    color: #777;
     margin-top: 40px;
-    border-top: 1px solid #222222;
+    border-top: 1px solid #222;
 }

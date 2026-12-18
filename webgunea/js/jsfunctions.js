@@ -1,20 +1,40 @@
+// Harpidetza-planaren prezio totala kalkulatzeko ariketa
 function kalkulatuHarpidetza() {
-    var plana = prompt("Aukeratu plana (8, 12 edo 16):\n8 - Oinarrizkoa\n12 - Estandarra\n16 - Premium");
-    var hilabeteak = prompt("Zenbat hilabete nahi dituzu?");
+    var aukera = parseInt(prompt("STREAM GUNE - PLANAK\n\nAukeratu plana (1, 2 edo 3):\n1 - Oinarrizkoa (8 €)\n2 - Estandarra (12 €)\n3 - Premium (16 €)"));
+    var hilabeteak = parseInt(prompt("Zenbat hilabete nahi dituzu?"));
 
-    if (plana == 8 || plana == 12 || plana == 16) {
-        alert("Prezio totala: " + (plana * hilabeteak) + " €");
+    // Aukeratutako planaren arabera eragiketa egin
+    if (aukera == 1) {
+        alert("Prezio totala: " + (8 * hilabeteak) + " €");
+    } else if (aukera == 2) {
+        alert("Prezio totala: " + (12 * hilabeteak) + " €");
+    } else if (aukera == 3) {
+        alert("Prezio totala: " + (16 * hilabeteak) + " €");
     } else {
-        alert("Errorea: 8, 12 edo 16 idatzi behar duzu.");
+        alert("Errorea: 1, 2 edo 3 aukeratu behar duzu.");
     }
 }
 
-function kalkulatuAlokairua() {
-    var x = Number(prompt("Zenbat egun (x) alokatu nahi duzu filma?"));
+// Film bat alokatzearen prezioa kalkulatzeko ariketa (y = x^2 + x + 2)
+function alokatuFilma() {
+    var x = Number(prompt("STREAM GUNE - ALOKAIRUA\n\nZenbat hilabete alokatu nahi duzu filma?"));
 
-    if (Number.isInteger(x)) {
-        alert("Filmaren prezioa: " + (x * x + x + 2) + " €");
+    // Sartutako balioa zenbaki oso bat da komprobatu eta ariketa egin.
+    if (Number.isInteger(x) && x > 0) {
+        alert("Filmaren prezioa: " + (x * x + x + 2) + " € hilabetero.");
     } else {
-        alert("Errorea: Zenbaki oso bat sartu behar duzu.");
+        alert("Errorea: Zenbaki oso positibo bat sartu behar duzu.");
+    }
+}
+
+// Telesail bat alokatzearen prezioa kalkulatzeko ariketa (y = x + 2)
+function alokatuTelesaila() {
+    var x = Number(prompt("STREAM GUNE - ALOKAIRUA\n\nZenbat hilabete alokatu nahi duzu telesaila?"));
+
+    // Sartutako balioa zenbaki oso bat da komprobatu eta ariketa egin.
+    if (Number.isInteger(x) && x > 0) {
+        alert("Telesailaren prezioa: " + (x + 2) + " € hilabetero.");
+    } else {
+        alert("Errorea: Zenbaki oso positibo bat sartu behar duzu.");
     }
 }

@@ -6,17 +6,17 @@ title: Markatze
 
 ## 1. Sarrera eta Karpeta Egitura
 
-**Stream Gune** filmen streaming plataforma bat simulatzen duen webgune estatikoa da, HTML5, CSS3 eta JavaScript teknologiak erabiliz garatua. Proiektua txukun eta modu modulatuan antolatzeko, fitxategiak karpeta espezifikoetan banatu dira:
+**Stream Gune** film eta telesailen streaming plataforma bat simulatzen duen webgune estatikoa da, HTML5, CSS3 eta JavaScript teknologiak erabiliz garatua. Proiektua txukun eta modu modulatuan antolatzeko, fitxategiak karpeta espezifikoetan banatu dira:
 
-* `index.html` — Webgunearen hasierako orri nagusia (sarrera eta laburpena).
-* `filmak.html` — Filmen katalogo orokorra, generoka banatuta.
-* `inklusiboak.html` — Zinema inklusiboaren atal berezia eta balorazio-taula.
-* `kontaktua.html` — Harpidetza-planak, kalkulagailu interaktiboak eta harremanetarako datuak.
-* `css/style.css` — Webgune osoko diseinua, koloreak eta kokapena kontrolatzen dituen estilo-orri bakarra.
-* `js/jsfunctions.js` — Kalkulagailu interaktiboen logika duen JavaScript fitxategia.
-* `img/` — Filmen azalak eta irudiak gordetzen dituen karpeta.
+- `index.html` — Webgunearen hasiera-orri nagusia (sarrera, zerbitzuen laburpena eta asteko gomendioak).
+- `filmak.html` — Film eta telesailen katalogo orokorra, generoka banatuta.
+- `inklusiboak.html` — Eduki inklusiboaren atal berezia (filmak, telesailak eta IMDb balorazio-taula).
+- `kontaktua.html` — Harpidetza-planak, kalkulagailu interaktiboak eta harremanetarako datuak.
+- `css/style.css` — Webgune osoko diseinua, koloreak eta kokapena kontrolatzen dituen estilo-orri bakarra.
+- `js/jsfunctions.js` — Kalkulagailu interaktiboen logika duen JavaScript fitxategia.
+- `img/` — Film eta telesailen azalak eta irudiak gordetzen dituen karpeta.
 
-![Karpeten egitura Visual studio](img/egiturahtml.png)
+![Karpeten egitura Visual Studio-n](img/egiturahtml.png)
 
 ---
 
@@ -28,14 +28,14 @@ Webguneak 4 HTML dokumentu lotuta ditu. Orri guztiek egitura semantiko bera part
 
 | Fitxategia | Izenburua (`<title>`) | Funtzioa eta Edukia |
 | :--- | :--- | :--- |
-| `index.html` | Stream Gune - Hasiera | Ongietorri atala, webguneko 3 sekzio nagusietarako sarbide zuzenak eta asteko 3 film gomendatuak. |
-| `filmak.html` | Filmak - Stream Gune | Katalogo osoa 3 generotan banatuta (*Zientzia-fikzioa*, *Thrillerra* eta *Historia eta Biografia*), 12 film guztira. |
-| `inklusiboak.html` | Inklusiboak - Stream Gune | LGTBIQ+ eta berdintasunaren inguruko 6 film berezi eta IMDb balorazioak dituen informazio-taula. |
-| `kontaktua.html` | Kontaktua eta Planak - Stream Gune | 3 harpidetza-planak (8€, 12€, 16€), film alokairuaren kalkulagailua eta *Uni Eibar-Ermua*-ko datuak. |
+| `index.html` | Stream Gune - Hasiera | Ongietorri atala, webguneko 3 sekzio nagusietarako sarbide zuzenak eta asteko 4 gomendio (filmak eta telesailak). |
+| `filmak.html` | Filmak - Stream Gune | Katalogo osoa 3 generotan banatuta (*Zientzia-fikzioa*, *Thrillerra* eta *Historia eta Biografia*), 12 film eta 9 telesail guztira. |
+| `inklusiboak.html` | Inklusiboak - Stream Gune | LGTBIQ+ eta berdintasunaren inguruko 6 film, 3 telesail inklusibo eta IMDb balorazioak dituen informazio-taula. |
+| `kontaktua.html` | Kontaktua eta Planak - Stream Gune | 3 harpidetza-planak (8€, 12€, 16€), film eta telesail alokairuaren kalkulagailua eta *Uni Eibar-Ermua*-ko datuak. |
 
-![Index irudia](img/Index.png)
+![Hasiera orriaren irudia](img/Index.png)
 
-![Webgune Irudia](img/Filmak.png)
+![Katalogoaren irudia](img/Filmak.png)
 
 ### 2.2. Egitura Kodearen Adibideak
 
@@ -47,21 +47,22 @@ Orri guztietatik edozein ataletara nabigatzeko menu bera erabili da, *Inklusiboa
     <h1 class="titulo-web">Stream Gune</h1>
     <nav class="menua">
         <a href="index.html">Hasiera</a>
-        <a href="filmak.html">Filmak</a>
+        <a href="filmak.html">Katalogoa</a>
         <a href="inklusiboak.html" class="menua-inklusiboa">Inklusiboak</a>
         <a href="kontaktua.html">Kontaktua</a>
     </nav>
 </header>
 ```
-![header](img/header.png)
+
+![Goiburua eta nabigazio menua](img/header.png)
 
 #### 2.2.2. Balorazio Taula eta Kanpoko Estekak (`inklusiboak.html`)
-Zinema inklusiboko filmen datuak eta IMDb plataformarako kanpoko estekak (`target="_blank"`) egituratzeko `<table>` etiketa erabili da:
+Eduki inklusiboko film eta telesailen datuak eta IMDb plataformarako kanpoko estekak (`target="_blank"`) egituratzeko `<table>` etiketa erabili da:
 
 ```html
 <table class="taula-inklusi">
     <tr>
-        <th>Filma</th>
+        <th>Izenburua</th>
         <th>Gaia</th>
         <th>Balorazioa</th>
         <th>Informazio gehiago</th>
@@ -70,22 +71,22 @@ Zinema inklusiboko filmen datuak eta IMDb plataformarako kanpoko estekak (`targe
         <td>Moonlight</td>
         <td>LGTBIQ+</td>
         <td>7.4 / 10 (IMDb)</td>
-        <td><a href="https://www.imdb.com/title/tt4975722/" target="_blank">Ikusi IMDb-n</a></td>
+        <td><a href="[https://www.imdb.com/title/tt4975722/](https://www.imdb.com/title/tt4975722/)" target="_blank">Ikusi IMDb-n</a></td>
     </tr>
 </table>
 ```
 
-![tablainklu](img/tablainklu.png)
+![Eduki inklusiboaren balorazio taula](img/tablainklu.png)
 
 ---
 
 ## 3. Diseinu Arauak eta Xehetasun Teknikoak (`css/style.css`)
 
-Webgunearen itxura bisuala `css/style.css` fitxategi bakarrean zentralizatu da. Hauek dira aplikatutako diseinu-arau eta xehetasun aipagarrienak:
+Webgunearen itxura bisuala `css/style.css` fitxategi bakarrean zentralizatu da, errepikapenik gabe eta kode garbiarekin. Hauek dira aplikatutako diseinu-arau eta xehetasun aipagarrienak:
 
 ### 3.1. Kolore Paleta eta Identitate Bisuala
-* **Zer den:** Atzealde iluna (`#121010`) eta letra zuriak (`#ffffff`) ezarri dira irakurgarritasuna hobetzeko. Orokorrean kolore hori-urrekarak (`#c2b60e`) erabili dira, baina `inklusiboak.html` orriak nortasun propioa izateko kolore morea (`#6d04a6`) aplikatu zaio goiburuan (`.header-inklusi`), txarteletan (`.txartela-inklusi`) eta taulan (`.taula-inklusi`).
-* **Adibidea:**
+- **Zer den:** Atzealde iluna (`#121010`) eta letra zuriak (`#ffffff`) ezarri dira irakurgarritasuna hobetzeko. Orokorrean kolore hori-urrekarak (`#c2b60e`) erabili dira, baina `inklusiboak.html` orriak nortasun propioa izateko kolore morea (`#6d04a6`) aplikatu zaio goiburuan (`.header-inklusi`), txarteletan (`.txartela-inklusi`) eta taulan (`.taula-inklusi`).
+- **Adibidea:**
 ```css
 .txartela-inklusi {
     background-color: #6d04a666;
@@ -93,11 +94,11 @@ Webgunearen itxura bisuala `css/style.css` fitxategi bakarrean zentralizatu da. 
 }
 ```
 
-![txartelainklu](img/txartelainklu.png)
+![Txartel inklusiboaren diseinua](img/txartelainklu.png)
 
 ### 3.2. Flexbox Bidezko Kokapena
-* **Zer den:** Filmen txartelak eta planen kutxak horizontalki lerrokatzeko eta pantaila tamaina ezberdinetara egokitzeko (`flex-wrap: wrap`) Flexbox eredua erabili da.
-* **Adibidea:**
+- **Zer den:** Film eta telesailen txartelak eta planen kutxak horizontalki lerrokatzeko eta pantaila tamaina ezberdinetara egokitzeko (`flex-wrap: wrap`) Flexbox eredua erabili da.
+- **Adibidea:**
 ```css
 .txartel-taldea {
     display: flex; 
@@ -109,8 +110,8 @@ Webgunearen itxura bisuala `css/style.css` fitxategi bakarrean zentralizatu da. 
 ```
 
 ### 3.3. Irudien Egokitzapena (`object-fit`)
-* **Zer den:** Katalogoko irudi guztiek altuera bera izateko (`360px`) eta itxura-erlazioa ez deformatzeko `object-fit: cover;` propietatea erabili da.
-* **Adibidea:**
+- **Zer den:** Katalogoko irudi guztiek altuera bera izateko (`360px`) eta itxura-erlazioa ez deformatzeko `object-fit: cover;` propietatea erabili da.
+- **Adibidea:**
 ```css
 .peli-irudia {
     width: 100%;          
@@ -122,13 +123,15 @@ Webgunearen itxura bisuala `css/style.css` fitxategi bakarrean zentralizatu da. 
 ```
 
 ### 3.4. Interaktibitatea (`:hover` eta `transform`)
-* **Zer den:** Erabiltzaileak sagua txartel baten gainetik pasatzean efektu bisual bat sortzeko, txartela %5 handitzen da leunki (`transition: 0.3s`).
-* **Adibidea:**
+- **Zer den:** Erabiltzaileak sagua txartel baten gainetik pasatzean efektu bisual bat sortzeko, txartela %5 handitzen da leunki (`transition: 0.3s`).
+- **Adibidea:**
 ```css
 .txartela {
-    width: 300px;
+    background-color: #c2b60ea3;
+    padding: 20px;
     border-radius: 8px;
     border: 1px solid #dddddd;
+    width: 300px;
     transition: 0.3s;
 }
 
@@ -137,48 +140,49 @@ Webgunearen itxura bisuala `css/style.css` fitxategi bakarrean zentralizatu da. 
 }
 ```
 
+![Hover efektua](img/hover.png)
 
-![Hoverefektua](img/hover.png)
+![Txartela handituta](img/haunditu.png)
 
-![Haunditu](img/haunditu.png)
-
-### 3.5. Taularen Altuera Egokitzapena eta Klaseen Berrerabilpena
-* **Zer den:** Taulako gelaxkak (`th`, `td`) barruko edukira automatikoki egokitzeko `height: auto;` zehaztu da. Gainera, `.txartela` eta `.hasierabotoia` klaseak 4 orrietan berrerabili dira CSS kodea sinple eta errepikapenik gabe mantentzeko.
+### 3.5. Klaseen Berrerabilpena eta Kodearen Optimizazioa
+- **Zer den:** `.txartela`, `.txartel-taldea` eta `.hasierabotoia` klaseak 4 orrietan berrerabili dira, eta CSS selektoreak elkartu dira (`header, .header-inklusi`, `.taula-inklusi th, .taula-inklusi td`) kodea sinple eta errepikapenik gabe mantentzeko.
 
 ---
 
 ## 4. Funtzionalitate Interaktiboak (`js/jsfunctions.js`)
 
-Webguneari interaktibitatea emateko bi kalkulagailu garatu dira JavaScript bidez. Fitxategia `index.html` eta `kontaktua.html` orrien amaieran lotu da (`<script src="js/jsfunctions.js"></script>`), eta botoietan `onclick` gertaera erabiliz exekutatzen dira.
+Webguneari interaktibitatea emateko bi kalkulagailu garatu dira JavaScript bidez. Fitxategia `kontaktua.html` orriaren amaieran lotu da (`<script src="js/jsfunctions.js"></script>`), eta botoietan `onclick` gertaera erabiliz exekutatzen dira.
 
 ### 4.1. Funtzioen Zehaztapen Taula
 
 | Funtzioa | Helburua | Sarrerako Datuak (`prompt()`) | Formula / Baldintza | Irteera (`alert()`) |
 | :--- | :--- | :--- | :--- | :--- |
-| `kalkulatuHarpidetza()` | Harpidetza-planaren kostu totala kalkulatzea. | `plana` (8, 12 edo 16)<br>`hilabeteak` (kopurua) | `plana * hilabeteak` | Prezio totala eurotan edo errore-mezua. |
-| `kalkulatuAlokairua()` | Film bat alokatzearen kostua kalkulatzea. | `x` (egun kopurua) | `Number.isInteger(x)`<br>$y = x^2 + x + 2$ | Filmaren prezioa eurotan edo errore-mezua. |
+| `kalkulatuHarpidetza()` | Harpidetza-planaren kostu totala kalkulatzea. | `aukera` (1, 2 edo 3)<br>`hilabeteak` (kopurua) | `1` $\rightarrow$ `8 * hilabeteak`<br>`2` $\rightarrow$ `12 * hilabeteak`<br>`3` $\rightarrow$ `16 * hilabeteak` | Prezio totala eurotan edo errore-mezua. |
+| `kalkulatuAlokairua()` | Film edo telesail bat alokatzearen kostua kalkulatzea. | `x` (egun kopurua) | `x > 0`<br>$y = x^2 + x + 2$ | Alokairuaren prezioa eurotan edo errore-mezua. |
 
 ### 4.2. JavaScript Kodea (`js/jsfunctions.js`)
 
 ```javascript
-// 1. HARPIDETZA KALKULAGAILUA (3 plan eta hilabeteak)
 function kalkulatuHarpidetza() {
-    var plana = prompt("Aukeratu plana (8, 12 edo 16):\n8 - Oinarrizkoa\n12 - Estandarra\n16 - Premium");
-    var hilabeteak = prompt("Zenbat hilabete nahi dituzu?");
+    var aukera = parseInt(prompt("Aukeratu plana (1, 2 edo 3):\n1 - Oinarrizkoa (8 €)\n2 - Estandarra (12 €)\n3 - Premium (16 €)"));
+    var hilabeteak = parseInt(prompt("Zenbat hilabete nahi dituzu?"));
 
-    if (plana == 8 || plana == 12 || plana == 16) {
-        alert("Prezio totala: " + (plana * hilabeteak) + " €");
+    if (aukera == 1) {
+        alert("Prezio totala: " + (8 * hilabeteak) + " €");
+    } else if (aukera == 2) {
+        alert("Prezio totala: " + (12 * hilabeteak) + " €");
+    } else if (aukera == 3) {
+        alert("Prezio totala: " + (16 * hilabeteak) + " €");
     } else {
-        alert("Errorea: 8, 12 edo 16 idatzi behar duzu.");
+        alert("Errorea: 1, 2 edo 3 aukeratu behar duzu.");
     }
 }
 
-// 2. FILM ALOKAIRU KALKULAGAILUA (y = x^2 + x + 2)
 function kalkulatuAlokairua() {
-    var x = Number(prompt("Zenbat egun (x) alokatu nahi duzu filma?"));
+    var x = parseInt(prompt("Zenbat egun alokatu nahi duzu filma edo telesaila?"));
 
-    if (Number.isInteger(x)) {
-        alert("Filmaren prezioa: " + (x * x + x + 2) + " €");
+    if (x > 0) {
+        alert("Alokairuaren prezioa: " + (x * x + x + 2) + " €");
     } else {
         alert("Errorea: Zenbaki oso bat sartu behar duzu.");
     }
@@ -186,22 +190,17 @@ function kalkulatuAlokairua() {
 ```
 
 ### 4.3. Baliozkotze eta Kontroleko Egiturak
-* **Baldintza logikoak (`if / else`):** Harpidetza kalkulagailuan, erabiltzaileak eskuragarri dauden 3 prezioetako bat (`8`, `12` edo `16`) sartu duela egiaztatzen da eragiketa egin aurretik.
-* **Zenbaki osoen egiaztapena (`Number.isInteger()`):** Alokairu kalkulagailuan, `prompt()` bidez jasotako testua `Number()` bidez zenbaki bihurtzen da, eta `Number.isInteger(x)` metodoak balioa zenbaki osoa dela ziurtatzen du (zenbaki hamartarrak edo testua baztertuz).
+- **Datuen bihurketa (`parseInt()`):** Erabiltzaileak `prompt()` bidez idatzitako testua zenbaki oso bihurtzen da eragiketa matematikoak egin aurretik.
+- **Baldintza logikoak (`if / else if / else`):** Harpidetza kalkulagailuan, erabiltzaileak `1`, `2` edo `3` aukera zuzena sartu duela egiaztatzen da; bestela, errore-mezua erakusten da. Alokairu kalkulagailuan, egun kopurua zero baino handiagoa (`x > 0`) dela egiaztatzen da.
 
-<<<<<<< HEAD
+![Plana eta hilabeteak aukeratzen](img/planakhilabete.png)
 
+![Hilabete kopurua sartzen](img/aukeratu.png)
 
-=======
->>>>>>> 9100ddee8c949a6fc87d9fc54044607088175783
-![planakhilabete](img/planakhilabete.png)
+![Harpidetzaren emaitza zuzena](img/ondo.png)
 
-![aukeratu](img/aukeratu.png)
+![Errore mezua datu okerrekin](img/gaizki.png)
 
-![ondo](img/ondo.png)
+![Alokairu egunak sartzen](img/filmakalokatu.png)
 
-![gaizki](img/gaizki.png)
-
-![filmak](img/filmakalokatu.png)
-
-![fimak](img/filmakalokatuondo.png)
+![Alokairuaren emaitza zuzena](img/filmakalokatuondo.png)
