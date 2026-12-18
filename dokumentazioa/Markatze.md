@@ -144,8 +144,8 @@ Webgunearen itxura bisuala `css/style.css` fitxategi bakarrean zentralizatu da, 
 
 ![Txartela handituta](img/haunditu.png)
 
-### 3.5. Klaseen Berrerabilpena eta Kodearen Optimizazioa
-- **Zer den:** `.txartela`, `.txartel-taldea` eta `.hasierabotoia` klaseak 4 orrietan berrerabili dira, eta CSS selektoreak elkartu dira (`header, .header-inklusi`, `.taula-inklusi th, .taula-inklusi td`) kodea sinple eta errepikapenik gabe mantentzeko.
+### 3.5. Taularen Altuera Egokitzapena eta Klaseen Berrerabilpena
+- **Zer den:** Taulako gelaxkak (`th`, `td`) barruko edukira automatikoki egokitzeko `height: auto;` zehaztu da. Gainera, `.txartela`, `.txartel-taldea` eta `.hasierabotoia` klaseak 4 orrietan berrerabili dira, eta CSS selektoreak elkartu dira (`header, .header-inklusi`, `.taula-inklusi th, .taula-inklusi td`) kodea sinple eta errepikapenik gabe mantentzeko.
 
 ---
 
@@ -190,8 +190,9 @@ function kalkulatuAlokairua() {
 ```
 
 ### 4.3. Baliozkotze eta Kontroleko Egiturak
-- **Datuen bihurketa (`parseInt()`):** Erabiltzaileak `prompt()` bidez idatzitako testua zenbaki oso bihurtzen da eragiketa matematikoak egin aurretik.
-- **Baldintza logikoak (`if / else if / else`):** Harpidetza kalkulagailuan, erabiltzaileak `1`, `2` edo `3` aukera zuzena sartu duela egiaztatzen da; bestela, errore-mezua erakusten da. Alokairu kalkulagailuan, egun kopurua zero baino handiagoa (`x > 0`) dela egiaztatzen da.
+- **Datuen bihurketa:** `prompt()` bidez idatzitako testua zenbaki bihurtzen da eragiketa matematikoak egin aurretik (`parseInt()` edo `Number()` erabiliz).
+- **Baldintza logikoak (`if / else if / else` edo `if / else`):** Harpidetza kalkulagailuan, erabiltzaileak eskuragarri dauden aukeretako bat (`1`, `2`, `3` edo `8`, `12`, `16`) sartu duela egiaztatzen da; bestela, errore-mezua erakusten da.
+- **Zenbaki osoen egiaztapena (`Number.isInteger()`):** Alokairu kalkulagailuan, egun kopurua zenbaki oso eta zero baino handiagoa dela ziurtatzen da (`x > 0`). Zenbaki hamartarrak edo testua baztertzen dira.
 
 ![Plana eta hilabeteak aukeratzen](img/planakhilabete.png)
 
