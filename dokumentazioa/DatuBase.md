@@ -445,3 +445,4 @@ SELECT * FROM content WHERE id_content = 74;
 DELETE FROM Role WHERE Id_role = 1;
 ```
 ![Foreign Key Constraint Error 1451](img/datubase/Datu%20base%20irudiak/image15.png)
+
