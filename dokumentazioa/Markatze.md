@@ -1,5 +1,6 @@
-
-# Webgunea - Proiektuaren Dokumentazioa
+---
+title: Webgunea - Proiektuaren Dokumentazioa
+---
 
 ## 1. Sarrera eta karpeten egitura
 
