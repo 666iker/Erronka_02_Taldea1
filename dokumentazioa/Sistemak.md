@@ -1,247 +1,171 @@
----
-layout: page
-title: Sistemak
----
 # DOKUMENTAZIOA WINDOWS SERVER
 
-## 1. Windows Server 2025 eta Oinarrizko Konfigurazioa
-
-![VirtualBox - Windows Server 2Erronka](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
+![Makina birtual berria sortzen](VirtualBox_8qAVZ4dzMK.png)
 Makina birtual berria sortzen: izena Windows Server 2 erronka, Windows Server 2025ko ISOa eta Windows 2025 (64-bit) bertsioa.
 
-![VirtualBox - Hardware (6 GB RAM eta 5 CPU)](img/sistemak/VirtualBoxVM_OSS1jCq1w9.png)
-
+![Windows Server 2Erronka hardware](VirtualBox_8qAVZ4dzMK.png)
 Windows Server 2Erronkari 6 GB RAM eta 5 prozesadore eman dizkiogu.
 
-![VirtualBox - Selector de medio (5 disko)](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
+![Selector de medio](VirtualBox_ALx2BLitMn.png)
+Windows Server 2Erronkak 5 disko ditu: sistemarena (60 GB), RAIDerako hiru (10 GB) eta babeskopietarako bat.
 
-Windows Server 2Erronkak 5 disko ditu: sistemarena (60 GB), RAIDerako hiru (10 GB) eta babeskopietarako bat (40 GB).
-
-![VirtualBox - Red (Adaptador puente)](img/sistemak/VirtualBox_eBziQAzcK8.png)
-
+<!-- Sare-txartela zubi moduan -->
 Sare-txartela zubi moduan dago: zerbitzaria gelako sarean beste ekipo bat bezala agertzen da, bere IParekin.
 
-![Windows Server 2025 Standard aukeratzen](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
+![Windows Server 2025 Standard aukeratu](VirtualBoxVM_jTsH2cSx2W.png)
 Windows Server 2025 Standard aukeratu dugu, mahaigainarekin (Desktop Experience), leihoekin lan egiteko.
 
-![Windows Server 60 GB diskoan instalatzen](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
+<!-- Instalazio kokapena 60 GB -->
 Windows 60 GB-ko diskoan instalatzen dugu. Beste diskoak RAIDerako eta babeskopietarako dira.
 
-![TCP/IPv4 konfigurazioa zerbitzarian](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
+![Zerbitzariaren izena aldatzen](VirtualBoxVM_NDQyY4IZ1T.png)
+![IP finkoa](VirtualBoxVM_r5xfSeBVH9.jpg)
+Zerbitzariaren izena WindowsServer2Erronka da, eta IP finkoa du (192.168.53.129/24).
 
-Izena Windows Server 2Erronka da, IPa ondo dago eta pingek erantzuten dute: gelako routerrera eta Internetera iristen gara.
-
-![VirtualBox - Hasiera Basico instantanea](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
+<!-- Hasierako instantanea -->
 Hemen hasierako instantanea bat egin dugu hasierako konfigurazioarekin.
 
----
-
-## 2. Diskoak eta RAID-5
-
-![Administración de discos - GPT](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
+<!-- Diskoak GPT moduan hasieratuta -->
 Lau disko berriak GPT moduan hasieratuta daude, baina oraindik ez dute bolumenik.
 
-![RAID-5 bolumena sortzen](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
+<!-- RAID-5 bolumena sortzen -->
 RAID-5 bolumena sortzen: hiru disko aukeratu ditugu, baina 20 GB bakarrik erabil daitezke, disko baten tamaina paritaterako delako.
 
-![BABESKOPIAK (E:) bolumena](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
+![RAID-5 eta BABESKOPIAK](VirtualBoxVM_t5hUGBNyKV.png)
+Orain babeskopientzat bolumen sinple bat sortu dugu, RAIDetik kanpo.
 
-Orain Babeskopientzat volumen simple bat sortu dugu raid-aren kanpo.
+<!-- Bi fitxategi proba.txt eta handia.bin -->
+Bi fitxategi sortu ditugu probak egiteko, bat beste baino handiagoa.
 
-![DATUAK (B:) proba fitxategiak](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
-Bi archivo sortu ditugu probak egiteko, bat beste baino handiagoa.
-
-![VirtualBox - raid1.vdi kentzen](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
+![Disko bat kenduta](VirtualBox_u1MYK6vzXV.png)
 RAIDeko disko bat kendu dugu makinatik, disko bat hondatzen denean bezala.
 
-![Error de redundancia / Falta](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
+![Error de redundancia](VirtualBoxVM_K9xivOexcp.png)
 Disko bat falta da: bolumena «Error de redundancia» egoeran dago eta diskoa «Falta» bezala agertzen da.
 
-![DATUAK (B:) fitxategiak irekitzen](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
+<!-- Fitxategiak irekitzen dira -->
+Disko bat falta arren, bolumena erabilgarri dago eta fitxategiak irekitzen dira. RAID 5-ek akatsa jasan du eta ez da daturik galdu.
 
-Disko bat falta arren, fitxategiak irekitzen dira eta hash-a berdina da. RAID 5-ek akatsa jasan du eta ez da daturik galdu.
+<!-- Reparar el volumen RAID-5 -->
+Ondoren diskoa berriz sartu dugu. Sartzerakoan errorea ematen zuen, eta bolumena konpondu dugu.
 
-![Reparar el volumen RAID-5](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
-Ondoren diskoa berriz sartu dut eta sartzerakoan errorea ematen zuen diskoa konpondu dugu.
-
-![RAID-5 Correcto egoeran](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
-
+<!-- RAIDa Correcto egoeran -->
 RAIDa berriro Correcto egoeran dago.
 
----
-
-## 3. Active Directory (AD DS) eta DNS
-
-![Servicios de dominio de Active Directory rola](img/sistemak/VirtualBoxVM_VljpggIsnp.png)
-
+![AD DS rola instalatzen](VirtualBoxVM_wVKgmLZWqY.jpg)
 Active Directoryren domeinu-zerbitzuen (AD DS) rola aukeratu dugu, domeinua sortzeko behar dena.
 
-![Bosque berria sortzen (streamgune.local)](img/sistemak/VirtualBoxVM_VljpggIsnp.png)
+![Baso berria sortzen](VirtualBoxVM_Xj2ZzVtACF.png)
+Baso berria sortzen dugu, streamgune.local domeinuarekin. Enpresaren domeinu bakarra izango da.
 
-Bosque berria sortzen dugu, streamgune.local domeinuarekin. Enpresaren domeinu bakarra izango da.
+![Domeinu-kontrolatzaile aukerak](VirtualBoxVM_j6pyXYny8I.jpg)
+Domeinu-kontrolatzailea DNS zerbitzaria eta katalogo globala ere izango da. DSRM pasahitza ADa berreskuratzeko da. Pasahitza ez dugu dokumentu honetan jartzen, segurtasunagatik.
 
-![Opciones del controlador de dominio](img/sistemak/VirtualBoxVM_VljpggIsnp.png)
-
-Domeinu-kontrolatzailea DNS zerbitzaria eta katalogo globala ere izango da. DSRM pasahitza ADa berreskuratzeko da (Admin123).
-
-![Comprobación de requisitos previos](img/sistemak/VirtualBoxVM_VljpggIsnp.png)
-
+<!-- Aurrebaldintzak beteta -->
 Aurrebaldintzak beteta: abisu batzuk daude, baina errorerik ez. Instalatzeko prest.
 
-![STREAMGUNE\Administrador saioa](img/sistemak/VirtualBoxVM_SpdEV6uFA7.png)
-
+<!-- STREAMGUNE\Administrador login -->
 Hemen ikusi dezakegu STREAMGUNE domeinuan sartuta dagoela.
 
-![TCP/IPv4 DNS zerbitzarian](img/sistemak/VirtualBoxVM_r5xfSeBVH9.png)
+![Zerbitzariaren IP eta DNS](VirtualBoxVM_r5xfSeBVH9.jpg)
+WindowsServer2Erronkak bere buruari galdetzen dio DNSa (192.168.53.129), bera delako domeinuaren DNS zerbitzaria.
+Hasieran zerbitzariak 192.168.70.27 IPa zuen gelako sarean. Gero routerraren sarera mugitu dugu (192.168.53.0/24), eta orain bere IPa 192.168.53.129 da; bezeroen DNSa ere IP berrira aldatu dugu.
 
-Windows Serbitzariak bere buruari galdetzen dio DNSa (192.168.70.245 eta 127.0.0.1), bera delako domeinuaren DNS zerbitzaria.
+![Birbidaltzaileak](VirtualBoxVM_nDbWTm22cT.jpg)
+Birbidaltzaileak: WindowsServer2Erronkak ez badaki helbide bat (adibidez google.com), 8.8.8.8ri galdetzen dio.
 
-![DNS reenviadores (8.8.8.8 eta 1.1.1.1)](img/sistemak/VirtualBoxVM_VljpggIsnp.png)
-
-Birbidaltzaileak: Windows Serbitzariak ez badaki helbide bat (adibidez google.com), 8.8.8.8ri galdetzen dio.
-
----
-
-## 4. Bezeroak (`Bezeroa1` eta `Bezeroa2`)
-
-### 4.1. Bezeroa 1
-
-![Windows Bezeroa 1 sortzen](img/sistemak/VirtualBoxVM_MkSkxMvWce.png)
-
+<!-- Windows Bezeroa 1 sortzen -->
 Windows bezero bat sortu dugu domeinura sartzeko, windows 11 bat du.
 
-![Bezeroa 1 hardwarea](img/sistemak/VirtualBoxVM_MkSkxMvWce.png)
+<!-- 3 GB RAM eta 3 CPU -->
+3 GB RAM eta 3 CPU jarri dizkiogu.
 
-6GB ram jarri diogu eta 5 CPU azkar joateko.
-
-![Bezeroa1 ipconfig eta hostname](img/sistemak/VirtualBoxVM_jrfZ2RbTBg.png)
-
+<!-- hostname Bezeroa1 -->
 Windows 11 Pro denez domeinura batu dezakegu. hostname komandoarekin ikusten da ekipoaren izena Bezeroa1 dela.
 
-![Bezeroa1 DNS konfigurazioa](img/sistemak/VirtualBoxVM_MkSkxMvWce.png)
-
+![Bezeroaren DNSa](VirtualBoxVM_tz94ZRX3EA.png)
 Bezeroaren DNSa WindowsServer2Erronka da. Horrela bezeroak streamgune.local domeinua aurki dezake.
 
-![Bezeroa1 streamgune.local domeinura batuta](img/sistemak/VirtualBoxVM_iRniHtKhQz.png)
+![Bezeroa1 domeinuan](VirtualBoxVM_iRniHtKhQz.jpg)
+Bezeroa1 domeinuan sartu da.
 
-BEZERO1 domeinuan sartu da.
-
-![Domeinuaren egiaztapena bezeroan (whoami, nltest, systeminfo)](img/sistemak/VirtualBoxVM_mvQLXCbtWX.png)
-
+![Domeinuko saioa](VirtualBoxVM_SpdEV6uFA7.jpg)
+![nltest egiaztapena](VirtualBoxVM_mvQLXCbtWX.jpg)
 Domeinuko kontuarekin sartu gara (streamgune\administrador), WindowsServer2Erronkak egiaztatu du saioa eta ekipoa streamgune.local domeinukoa da.
 
-### 4.2. Bezeroa 2
+![Windows Bezeroa 2 sortzen](VirtualBox_jClUtmkmNL.png)
+Ondoren 2.Bezeroa sortu dugu.
 
-![Windows Bezeroa 2 sortzen](img/sistemak/VirtualBox_jClUtmkmNL.png)
-
-Ondoren 2. Bezeroa sortu dugu.
-
-![Windows Bezeroa 2 hardwarea (4096 MB RAM eta 3 CPU)](img/sistemak/VirtualBox_8qAVZ4dzMK.png)
-
+![4 GB RAM eta 3 CPU](VirtualBox_8qAVZ4dzMK.png)
 honetan 4 GB ram eta 3 CPU jarri dizkiogu.
 
-![Windows Bezeroa 2 sare-txartela (Adaptador puente)](img/sistemak/VirtualBox_eBziQAzcK8.png)
-
+<!-- Adaptador puente Bezeroa 2 -->
 Baita ere Adaptador puente jarri diogu.
 
-![Windows 11 Pro instalatzen Bezeroa 2-n](img/sistemak/VirtualBoxVM_pwMnNVmv8K.png)
-
+![Windows 11 Pro instalatzen](VirtualBoxVM_rzSS9rOyKZ.png)
 Windows 11 Pro bertsioa instalatu diogu.
 
-![Bezeroa 2-ren Windows 11 Pro edizioa](img/sistemak/VirtualBoxVM_pMJKpQBWg7.png)
-
+![Windows 11 Pro instalatuta](VirtualBoxVM_pMJKpQBWg7.png)
 Hemen ikusi dezakegu 11 pro ondo instalatua dagoela.
 
-Bezeroaeren izena Bezeroa2 da.
+<!-- hostname Bezeroa2 -->
+Bezeroaren izena Bezeroa2 da.
 
-![Bezeroa 2-ren DNS konfigurazioa](img/sistemak/VirtualBoxVM_tz94ZRX3EA.png)
+![DNS eskuz Bezeroa2](VirtualBoxVM_tz94ZRX3EA.png)
+DNSa eskuz jarri dugu, WindowsServer2Erronka zerbitzarira bideratuta.
 
-DNS-a manual bezala jarri dugu eta gure windows serbitzarira bideratu dugu.
-
-![Ping eta nslookup frogak Bezeroa 2-n](img/sistemak/VirtualBoxVM_aFta96CnCi.png)
-
+![Ping probak](VirtualBoxVM_TWC2lboVhU.jpg)
 Hemen Ping probak egin ditugu eta dena ondo atera da.
 
-![Bezeroa 2 streamgune.local domeinura batuta](img/sistemak/VirtualBoxVM_PxtZbMnkXY.png)
-
+![Bezeroa2 domeinuan](VirtualBoxVM_PxtZbMnkXY.png)
 Amaitzeko streamgune.local domeinura batu dugu.
 
----
+![STREAMGUNE UO sortzen](VirtualBoxVM_RQZKaiz0rv.png)
+Lehenik STREAMGUNE izeneko UO nagusi bat sortu dugu. Gure objektu guztiak bertan sartzeko.
 
-## 5. Antolakuntza Unitateak (OU), Erabiltzaileak eta Taldeak
+<!-- Langileak eta Taldeak sortzen -->
+Hemen lehengo Langileak eta Taldeak sortzen hasi gara,
 
-![STREAMGUNE Antolakuntza Unitatea sortzen](img/sistemak/VirtualBoxVM_RQZKaiz0rv.png)
+<!-- G_Marketing taldea sortzen -->
+G_Marketing taldea sortu dugu Marketing-eko langileei baimenak eman ahal izateko, beste UO baten barruan sartu dugu txukunago egoteko.
 
-Lehenik STREAMGUNE izeneko UO nagusi bat sortu dugu. Gure objetu guztiak bertan sartzeko.
+<!-- Leire Agirre erabiltzailea -->
+Leire Agirre erabiltzailea sortu dugu. Gainera, lehen aldiz saioa hastean pasahitza aldatzea jarri dugu.
 
-![Active Directoryko Antolakuntza Unitateen egitura](img/sistemak/VirtualBoxVM_F0VVZjgUs2.png)
-
-Hemen lehengo Langileak eta Taldeak sortzen hasi gara.
-
-![G_Marketing taldea](img/sistemak/VirtualBoxVM_VO5Ah1kSeb.png)
-
-G_Marketing taldea sortu dugu Marketing-eko langileeri permisoak heman ahal izateko, beste UO baten barruan sartu dugu txukunago egoteko.
-
-![Marketing saileko erabiltzaileak](img/sistemak/VirtualBoxVM_wxGBeYxrXk.png)
-
-Leire Agirre erablitzailea sortu dugu. Ere lehen aldiz saioa hastean pasahitza aldatzea jarri dugu.
-
-![Leire Agirre G_Marketing taldean](img/sistemak/VirtualBoxVM_nAxMmZB4cU.png)
-
+![Leire G_Marketing taldean](VirtualBoxVM_nAxMmZB4cU.jpg)
 Leire G_Marketing taldeko kidea da, eta talde horren baimen guztiak izango ditu.
 
-![Talde globalak Active Directoryn](img/sistemak/VirtualBoxVM_VO5Ah1kSeb.png)
+![Talde globalak](VirtualBoxVM_VO5Ah1kSeb.png)
+Orain Langile talde denak eta Talde Global denak sortu ditugu, baita ere Ekipoak Bezeroak sortu dut. Langileen barruan sail bakoitzeko UO bat sortu dugu, Marketing, Zuzendaritza eta IT. Horrela sail bakoitzak bere GPO-ak ditu adibidez IT-k kontrol-panela erabili ahal du besteek ez.
 
-Orain Langile talde denak eta Talde Global denak sortu ditugu, baitaere Ekipoak Bezeroak sortu dut. Langileen barruan sail bakoitzeko UO bat sortu dugu, Marketing, Zuzendaritza eta IT. Horrela sail bakoitzak bere GPO-ak ditu adibidez IT-k kontol panela erabili ahal du besteek ez. Taldeak UO-a sail bakoitzeko bat barruan sortzeko egin dugu, Global barruan sail bakoitza jarri dugu G batekin globala dela jakiteko honek sortu ditugu talde horreri baimenak hemateko ez pertsonari, horrela langile berri bat sartzen bada taldean sartu eta yasta. Domeinu Lokala sortu dugu karpeten baimenak ezartzeko eta DL taldeak bertan jarriko ditugu.
+Taldeak UOaren barruan bi UO sortu ditugu. Globalak UOan sail bakoitzeko talde global bat dago (G_ aurrizkiarekin); baimenak talde horiei ematen dizkiegu, ez pertsonei. Horrela, langile berri bat sartzen denean, bere taldean sartzea nahikoa da. Domeinu Lokalak UOan DL taldeak daude, karpeten baimenak ezartzeko.
 
-![Bezero ekipoak Bezeroak OUn](img/sistemak/VirtualBoxVM_mZlAZZEVZ2.png)
+![Bezeroak UOan](VirtualBoxVM_mZlAZZEVZ2.png)
+Talde honetara VirtualBoxen sortutako 2 Bezeroak sartu ditut. Ekipoak UO-a sortu dut barruan sortu ditugun bezeroak sartzeko, honetarako Computers ataletik mugitu ditugu ze Computers-en ezin dira GPO-rik ezarri.
 
-Talde honetara VirtualBoxen sortutako 2 Bezeroak sartu ditut. Ekipoak UO-a sortu dut barruan sortu ditugun bezeroak sartzeko, honetarako Computers ataletik mugitu ditugu ze Computers-en ezin dira GPO-rik ezarri. Sail bakoitzean bi langile sortu ditugu bakoitzak bere UO-an eta bere taldean sartu ditugu.
+![Marketing erabiltzaileak](VirtualBoxVM_wxGBeYxrXk.png)
+Sail bakoitzean bi langile sortu ditugu bakoitzak bere UO-an eta bere taldean sartu ditugu.
 
----
+<!-- Urruneko mahaigaina aktibatuta -->
+Urruneko mahaigaina aktibatu dugu NLArekin: saioa hasi aurretik erabiltzailea eta pasahitza eskatzen ditu, eta horrela seguruagoa da.
 
-## 6. Urruneko Mahaigaina (RDP)
+![Servidor local RDP](VirtualBoxVM_OSS1jCq1w9.jpg)
+Bezeroa1 ordenagailutik urruneko mahaigaina erabiliz WindowsServer2Erronka zerbitzarira konektatu gara.
 
-![Urruneko mahaigaina (RDP) gaituta zerbitzarian](img/sistemak/VirtualBoxVM_DzVHHb25a2.png)
+<!-- Erabiltzailea urrunetik sortzen -->
+Bezeroa1etik, urruneko mahaigaina erabiliz, erabiltzaile berri bat sortu dugu: zerbitzaria urrunetik kudeatu daiteke.
 
-Control remoto activatu dugu NLArekin, saio hasi haurretik erabiltzailea eta pasahitza eskatzen du.
+![RDP errorea](VirtualBoxVM_iLlip9Y0Bb.jpg)
+Leire Agirre erabiltzailearekin sartzen saiatu gara eta baimenak ez dituenez errorea eman digu.
 
-![Zerbitzariaren propietateak eta RDP gaituta](img/sistemak/VirtualBoxVM_OSS1jCq1w9.png)
-
-Hemen ikusi ahal da Bezeroa1 ordenagailuan escritorio remoto erabiliz windows serbitzarira konektatu gara.
-
-![Proba urrunekoa erabiltzailea IT OUn sortzen](img/sistemak/VirtualBoxVM_3cWr5GNzHR.png)
-
-Bezero 1etik urruneko kontrola erabiliz erabiltzaile berri bat sortu dugu.
-
-![Urruneko mahaigaineko konexio errorea](img/sistemak/VirtualBoxVM_iLlip9Y0Bb.png)
-
-Leire Agirre erabiltzailearekin sartzen sailatu gara eta baimenak ez dituenez errorea eman digu.
-
----
-
-## 7. AGDLP eta Partekatutako Karpetak (NTFS)
-
-![Domeinu lokal taldeak Active Directoryn](img/sistemak/VirtualBoxVM_bxHRo5W32p.png)
-
+![DL taldeak](VirtualBoxVM_UsCh2RWC3Q.jpg)
 Domeinu Lokalak UOan bost DL talde sortu ditugu, karpeten baimenak ezartzeko. Baimenak talde hauei ematen dizkiegu, ez erabiltzaileei.
 
-![DL_Komuna_RW taldeko kideak](img/sistemak/VirtualBoxVM_3o5Dz6qLmS.png)
-
+<!-- DL_Komuna_RW partaideak -->
 DL_Komuna_RW taldearen barruan hiru talde globalak daude (G_Zuzendaritza, G_IT eta G_Marketing). Hau da AGDLP eredua: erabiltzaileak talde globaletan daude, eta talde globalak DL taldeetan.
 
 | DL TALDEA | PARTAIDE |
-| :--- | :--- |
+| --- | --- |
 | DL_Komuna_RW | G_Zuzendaritza, G_IT, G_Marketing |
 | DL_Zuzendaritza_RW | G_Zuzendaritza |
 | DL_IT_FC | G_IT |
@@ -250,168 +174,216 @@ DL_Komuna_RW taldearen barruan hiru talde globalak daude (G_Zuzendaritza, G_IT e
 
 Baimenen taula: karpeta bakoitzean zein taldek aldatu, irakurri edo ezer ez dezakeen. Baimenak DL taldeei bakarrik ematen dizkiegu (AGDLP). Gutxieneko pribilegioa jarraitzen dugu: langile bakoitzak bere lanerako behar duena bakarrik du. Adibidez, Zuzendaritzak Marketingeko txostenak irakurri behar ditu, baina ez ditu aldatu behar.
 
-![Partekatuak karpetaren egitura](img/sistemak/VirtualBoxVM_oXS2kLD44L.png)
+| Karpeta | Zuzendaritza | IT | Marketing |
+| --- | --- | --- | --- |
+| Komuna | Aldatu | Aldatu | Aldatu |
+| Zuzendaritza | Aldatu | — | — |
+| IT | — | Kontrol osoa | — |
+| Marketing | Irakurri | — | Aldatu |
 
+Taula honek erakusten du sail bakoitzak zein baimen duen karpeta bakoitzean. «—» ikurrak esan nahi du sailak ez duela sarbiderik.
+
+![B:\Partekatuak](VirtualBoxVM_oXS2kLD44L.png)
 Sail bakoitzaren karpeta eta denentzako Komuna karpeta B:\Partekatuak barruan sortu ditugu. B: RAID 5 bolumena da: disko bat hondatuz gero ere datuak ez dira galtzen. Karpeta partekatu guztiak karpeta nagusi baten barruan daude, kudeatzeko eta babeskopiak egiteko errazago.
 
-![Partekatuak karpetaren NTFS segurtasun aurreratua](img/sistemak/VirtualBoxVM_lworhd4nER.png)
-
+![Partekatuak NTFS](VirtualBoxVM_lworhd4nER.jpg)
 Partekatuak karpeta nagusiari herentzia kendu diogu eta Usuarios taldea ezabatu dugu. Orain administratzaileek bakarrik dute sarbidea. Horrela barruko karpetek ez dute inorentzako baimenik heredatzen, eta sail bakoitzari berea emango diogu.
 
-![Marketing karpetaren partekatze baimenak](img/sistemak/VirtualBoxVM_AXzRtsorSN.png)
-
+<!-- Marketing partekatze-baimenak -->
 Karpeta partekatu dugu. Partekatze-baimenetan autentifikatutako erabiltzaileek Aldatu dute eta administratzaileek kontrol osoa. Hemen baimen zabala ematen dugu, eta zehatza NTFSn egingo dugu: bi baimenen artean murriztaileena aplikatzen da.
 
-![Marketing karpetaren NTFS baimenak](img/sistemak/VirtualBoxVM_r7sf4vamL6.png)
-
+![Marketing NTFS](VirtualBoxVM_r7sf4vamL6.jpg)
 Marketing karpetaren NTFS baimenak taldeka eman ditugu (AGDLP): DL_Marketing_RW-k aldatu dezake, eta barruan G_Marketing dago; DL_Marketing_R-k irakurri bakarrik, eta barruan G_Zuzendaritza dago. Gutxieneko pribilegioa: bakoitzak behar duena bakarrik du, eta IT-k ez du sarbiderik.
 
-![Komuna karpetaren NTFS baimenak](img/sistemak/VirtualBoxVM_x86yQZcPTe.png)
-
+![Komuna NTFS](VirtualBoxVM_x86yQZcPTe.jpg)
 Komuna karpetan DL_Komuna_RW-k aldatu dezake. Talde horretan hiru sailetako talde globalak daude, karpeta hau langile guztiek erabiltzeko delako.
 
-![Zuzendaritza karpetaren NTFS baimenak](img/sistemak/VirtualBoxVM_Sgkjj2LXue.png)
-
+![Zuzendaritza NTFS](VirtualBoxVM_Sgkjj2LXue.jpg)
 Zuzendaritza karpetan DL_Zuzendaritza_RW-k bakarrik du sarbidea, eta barruan G_Zuzendaritza dago. Zuzendaritzaren informazioa beste sailek ez dute ikusi behar.
 
-![IT karpetaren NTFS baimenak](img/sistemak/VirtualBoxVM_DSC7GqAZrS.png)
-
+<!-- IT NTFS -->
 IT karpetan DL_IT_FC-k kontrol osoa du, eta barruan G_IT dago. Teknikariek baimenak ere aldatu behar dituzte. Beste sailek ez dute sarbiderik.
 
-![Partekatutako baliabideak zerbitzarian](img/sistemak/VirtualBoxVM_mLJ1FpHyEO.png)
-
+![Recursos compartidos](VirtualBoxVM_mLJ1FpHyEO.jpg)
 Lau karpeta partekatuak daude zerbitzarian, guztiak B:\Partekatuak barruan, RAID 5ean. Datuak zentralizatuta daude.
 
-### 7.1. Sarbide eta Murrizketa Frogak
-
-![Marketing karpetan sarbide proba](img/sistemak/VirtualBoxVM_agrvqsZ4sg.png)
-
+<!-- Leire fitxategia sortzen -->
 Leirek bere saileko karpetan fitxategia sortu du.
 
-![Sarbide ukatua IT karpetan](img/sistemak/VirtualBoxVM_dRFdDbCTYE.png)
-
+![IT sarbide errorea](VirtualBoxVM_odPu9fBJIl.png)
 Leirek ezin du IT karpetan sartu: ez dago bere taldean.
 
-![Sarbide ukatua Zuzendaritza karpetan](img/sistemak/VirtualBoxVM_FQbRE0RlW3.png)
-
+<!-- Zuzendaritza sarbide errorea -->
 Leirek ezin du Zuzendaritzaren karpeta ireki.
 
-![Proba.txt fitxategiaren edukia Marketing karpetan](img/sistemak/VirtualBoxVM_Vn1twRXDS0.png)
-
+![Anek Marketing irakurtzen](VirtualBoxVM_Vn1twRXDS0.jpg)
 Anek Marketingeko fitxategiak irakurri ditzake (DL_Marketing_R).
 
-![Idazketa baimena ukatuta Marketing karpetan](img/sistemak/VirtualBoxVM_uhOaMqvvZn.png)
-
+![Anek ezin du idatzi](VirtualBoxVM_uhOaMqvvZn.jpg)
 Anek ezin du Marketingen idatzi: irakurtzeko baimena bakarrik du.
 
-![Komuna karpetan Jon Proba fitxategia sortuta](img/sistemak/VirtualBoxVM_NC310Cfjvt.png)
-
+![Jon Komunan](VirtualBoxVM_XSN1HO6RNo.png)
 Jonek (IT) Komuna karpetan fitxategia sor dezake: hiru sailetako langile guztiek idatz dezakete hemen.
 
-![Sarbide ukatua IT/Marketing karpetan](img/sistemak/VirtualBoxVM_dRFdDbCTYE.png)
-
+![Jon Marketing errorea](VirtualBoxVM_nQYezF4v57.png)
 Jonek ezin du Marketing karpeta ireki: IT sailak ez du baimenik karpeta horretan.
 
 Arazoak: Hasieran Komuna karpetara ezin zen sartu. Partekatze-baimenetan Administradores bakarrik zegoen. Usuarios autentificados taldea gehitu dugu Cambiar baimenarekin, eta saioa itxi eta berriz hasi ondoren sarbidea ondo dabil.
 
-![Komuna karpetaren partekatze baimenak](img/sistemak/VirtualBoxVM_UsCh2RWC3Q.png)
-
+![Komuna baimenak konponduta](VirtualBoxVM_UsCh2RWC3Q.jpg)
 Komunaren partekatze-baimenak konpondu ondoren: Usuarios autentificados taldeak Cambiar du eta Administradores taldeak Control total.
 
----
-
-## 8. Talde Gidalerroak (GPO)
-
-![GPO objektuak streamgune.local domeinuan](img/sistemak/VirtualBoxVM_3KuCNhLxbo.png)
-
+<!-- Karpetak-Idazmahaian GPO -->
 Karpetak-Idazmahaian GPOa sortu dugu, karpeta partekatuak erabiltzaileen mahaigainean automatikoki agertzeko. Horrela langileek ez dituzte karpetak eskuz bilatu behar.
 
-![Komuna karpetarako lasterbidea GPOan](img/sistemak/VirtualBoxVM_EbdWVE4xCp.png)
-
+<!-- Komuna lasterbidea -->
 Komuna karpetarako lasterbidea sortu dugu. Langile guztiek erabiltzen dutenez, ez diogu iragazkirik jarri: denen mahaigainean agertuko da.
 
-![GPOaren hartzaileen editorea (G_Marketing taldea)](img/sistemak/VirtualBoxVM_wsg49Qwt9D.png)
-
+![Marketing destinatarios](VirtualBoxVM_wsg49Qwt9D.jpg)
 Marketing lasterbideari elementu-mailako helburua jarri diogu: G_Marketing taldekoei bakarrik agertuko zaie. Horrela GPO bakarrarekin sail bakoitzak bere karpeta ikusten du, eta besteenak ez.
 
-![Idazmahaiko lasterbideen zerrenda GPOan](img/sistemak/VirtualBoxVM_LVXvjU0wJj.png)
-
+![Karpetak-Idazmahaian lasterbideak](VirtualBoxVM_LVXvjU0wJj.jpg)
 GPO honek 4 lasterbide ditu: Komuna guztientzat, eta sail bakoitzaren karpeta bere talde globalarentzat bakarrik.
 
-![Kontua blokeatzeko gidalerroa (Default Domain Policy)](img/sistemak/VirtualBoxVM_k3jipbBden.png)
-
+<!-- Pasahitz politika -->
 Domeinuko pasahitz-politika gogortu dugu: gutxienez 10 karaktere, konplexuak, 90 egunean behin aldatu behar dira, eta azken 10ak ezin dira errepikatu. Domeinuko kontu guztiei eragiten die; horregatik domeinuaren GPOan jarri dugu.
 
-![Kontua blokeatzeko gidalerroa (Default Domain Policy)](img/sistemak/VirtualBoxVM_k3jipbBden.png)
+![Blokeo politika](VirtualBoxVM_k3jipbBden.jpg)
+Pasahitza 5 aldiz gaizki sartuz gero, kontua 15 minutuz blokeatzen da. Horrela pasahitzak asmatzeko erasoak (indar gordina) zailtzen ditugu.
 
-Pasahitza 5 aldiz gaizki sartuz gero, kontua 15 minutuz blokeatzen da. Horrela pasahitzak asmatzeko erasoak (fuerza bruta) zailtzen ditugu.
-
-![Kontrol Panela Debekatu GPO konfigurazioa](img/sistemak/VirtualBoxVM_ZtexqUu2xb.png)
-
+![Kontrol Panela Debekatu](VirtualBoxVM_ZtexqUu2xb.jpg)
 Kontrol-panela eta Ezarpenak debekatu ditugu, langileek sistemaren konfigurazioa alda ez dezaten.
 
-![Kontrol Panela Debekatu GPOaren estekak](img/sistemak/VirtualBoxVM_qR9wM8wtRj.png)
-
+![Kontrol Panela loturak](VirtualBoxVM_qR9wM8wtRj.jpg)
 GPO hau Zuzendaritza eta Marketing UOetara bakarrik lotu dugu. IT ez, informatikariek kontrol-panela behar dutelako ekipoak konfiguratzeko. Horregatik sortu genuen sail bakoitzeko UO bat.
 
-![Fondo Pantalla GPO](img/sistemak/VirtualBoxVM_v0UoqKHfGs.png)
+<!-- Fondo Pantalla GPO -->
+Mahaigaineko atzealdea StreamGuneren irudia izango da langile guztientzat, enpresaren irudi bateratua izateko. Irudia NETLOGON karpetan gorde dugu, domeinuko ekipo guztiek irakur dezaketelako.
 
-Fondo de pantalla StreamGuneren irudia izango da langile guztientzat, enpresaren irudi bateratua izateko. Irudia NETLOGON karpetan gorde dugu, domeinuko ekipo guztiek irakur dezaketelako.
-
-![GPO guztiak lotuta Active Directoryn](img/sistemak/VirtualBoxVM_v0UoqKHfGs.png)
-
+![GPO guztiak](VirtualBoxVM_v0UoqKHfGs.jpg)
 GPO guztiak eta non dauden lotuta: Default Domain Policy domeinu osoan, Karpetak-Idazmahaian eta Fondo Pantalla Langileak UOan (langile guztientzat), eta Kontrol Panela Debekatu Zuzendaritza eta Marketing UOetan bakarrik.
 
-### 8.1. GPOen Egiaztapena Bezeroetan (`gpresult`)
-
-![Leireren mahaigaina](img/sistemak/VirtualBoxVM_3v2aE0yC90.png)
-
+![Leireren mahaigaina](VirtualBoxVM_sfiZgY4iGf.png)
 Leireren mahaigainean Komuna eta Marketing lasterbideak automatikoki agertu dira, eta atzealdea StreamGunerena da. Ez ditu Zuzendaritza eta IT ikusten, ez baitago talde horietan.
-
-![Kontrol panela blokeatuta Marketing erabiltzailearentzat](img/sistemak/VirtualBoxVM_3v2aE0yC90.png)
 
 Leirek ezin du kontrol-panela ireki: Marketing UOari lotutako GPOak debekatzen du.
 
-![Aplikatutako GPOak Leire Agirre erabiltzailean](img/sistemak/VirtualBoxVM_xF6gx9NOL0.png)
+![gpresult Leire](VirtualBoxVM_xF6gx9NOL0.png)
+gpresult /r: Leireri aplikatutako GPOak ikusten dira (Karpetak-Idazmahaian, Fondo Pantalla eta Kontrol Panela Debekatu). Horrela egiaztatzen dugu GPOak bezeroetara ondo iristen direla.
 
-gpresult /r: Leireri aplikatutako GPOak ikusten dira (Karpetak-Idazmahaian, Fondo Pantalla eta Kontrol-Panela-Debekatu). Horrela egiaztatzen dugu GPOak bezeroetara ondo iristen direla.
+Arazoak: Lasterbideak agertu ziren, baina mahaigaineko atzealdea ez zen aldatu gpupdate /force egin ondoren. Atzealdea saioa hastean bakarrik aplikatzen da: saioa itxi eta berriz hasi ondoren ondo agertu da.
 
-![Kontrol panela erabilgarri IT erabiltzailearentzat](img/sistemak/VirtualBoxVM_sfiZgY4iGf.png)
+Jon IT sailekoa da: mahaigainean Komuna du, eta kontrol-panela ireki dezake, IT UOari ez zaiolako debekua aplikatzen.
 
-Jon IT sailekoa da: mahaigainean Komuna eta IT ditu, eta kontrol-panela ireki dezake, IT UOari ez zaiolako debekua aplikatzen.
+Joni aplikatutako GPOen zerrendan ez dago Kontrol Panela Debekatu, bere UOak ez duelako GPO hori lotuta.
 
-![Aplikatutako GPOak eta taldeak jon.etxeberria erabiltzailean](img/sistemak/VirtualBoxVM_cSofm2uQQh.png)
-
-Joni aplikatutako GPOen zerrendan ez dago Kontrol-Panela-Debekatu, bere UOak ez duelako GPO hori lotuta.
+Arazoak: Bezeroa2n gpupdate /force egitean errorea ematen zuen. Arrazoia ordua zen: bezeroaren erlojua egun bat atzeratuta zegoen, makina instantanea batetik berreskuratu genuelako. Domeinuak ez du onartzen 5 minututik gorako ordu-aldea. Ordua zuzendu ondoren, GPOak ondo aplikatu dira.
 
 GPOak bi motatakoak dira: segurtasunekoak (pasahitz-politika, kontu-blokeoa eta kontrol-panelaren debekua) eta ingurunekoak (karpeten lasterbideak eta mahaigaineko atzealdea). Pasahitz-politika domeinuaren GPOan jarri dugu, domeinuko kontu guztiei eragiten dielako. Gainerakoak UOetara lotu ditugu: horregatik sortu genuen sail bakoitzeko UO bat. GPOak ordena honetan aplikatzen dira: lokala, gunea, domeinua eta UOa (LSDOU); azken aplikatzen dena da lehentasuna duena.
 
----
-
-## 9. Monitorizazioa eta Alertak
-
-![Zereginen kudeatzailea (Prozesuak eta baliabideen kontsumoa)](img/sistemak/VirtualBoxVM_Bdtb8EBCv9.png)
-
 Administrador de tareas: zerbitzariaren baliabide nagusiak (CPU, memoria, diskoa eta sarea) denbora errealean ikusteko tresna. Zerbitzaria lasai dagoenean balio hauek ditu, eta erreferentzia gisa hartzen ditugu.
 
-![Errendimendu monitoreko kontagailuak gehitzen](img/sistemak/VirtualBoxVM_OgHieAjGa7.png)
-
+![Monitor de rendimiento kontagailuak](VirtualBoxVM_OgHieAjGa7.jpg)
 Monitor de rendimiento: lau baliabide nagusien kontagailuak gehitu ditugu: prozesadorearen erabilera, memoria librea, B: diskoaren (RAID 5) leku librea eta sarearen trafikoa.
 
-![Datu-biltzaile multzoaren alerta konfiguratzen (CPU > 80)](img/sistemak/VirtualBoxVM_Plh9BvCvU9.png)
-
+![Alerta konfiguratu](VirtualBoxVM_Plh9BvCvU9.png)
 Lau alerta konfiguratu ditugu: CPUa % 80tik gora, memoria librea 500 MBtik behera, B: diskoaren leku librea % 15etik behera eta sarea 10 MB/s-tik gora. Muga horiek gainditzen badira, zerbitzariak arazo bat izan dezake.
-
-![Alerta StreamGune ekintzaren propietateak](img/sistemak/VirtualBoxVM_DuEFUekT4r.png)
 
 Alerta bat saltatzen denean, gertaera bat idazten da Windowsen gertaeren erregistroan. Horrela administratzaileak ikus dezake noiz eta zergatik saltatu den.
 
-![Errendimendu monitorearen grafika (CPU %99 baino gehiago)](img/sistemak/VirtualBoxVM_aBk5iG65N6.png)
-
 Estres-proba: cmd leiho batzuetan begizta amaigabe bat exekutatu dugu prozesadorea % 100era eramateko. Grafikoan CPUaren erabilera nola igotzen den ikusten da.
 
-![Gertaeren ikusgailua: 2031 gertaera (Diagnosis-PLA alerta)](img/sistemak/VirtualBoxVM_u7h94b33vM.png)
-
+![Alerta saltatu da Evento 2031](VirtualBoxVM_u7h94b33vM.jpg)
 Alerta saltatu da: gertaera-erregistroan ikusten da prozesadorearen kontagailuak 80ko muga gainditu duela estres-probaren unean.
 
 Monitorizazio-prozedura: Zerbitzaria Monitor de rendimiento tresnarekin monitorizatzen dugu, eta Alertak-StreamGune alerta-multzoa beti martxan dago. Alerta bat saltatzen denean, gertaera bat idazten da erregistroan (Diagnosis-PLA, 2031 IDa). Orduan administratzaileak Administrador de tareas irekitzen du, baliabidea zein prozesuk erabiltzen duen ikusteko. CPU edo memoria arazoa bada, prozesua amaitzen du edo zerbitzua berrabiarazten du. Diskoa betetzen ari bada, fitxategi zaharrak garbitzen ditu edo leku gehiago gehitzen du. Sare-trafiko handia badago, zein ekipok sortzen duen begiratzen du.
+
+| Zer | Noiz | Mota | Non |
+| --- | --- | --- | --- |
+| Zerbitzari Osoa (Sistema + Active Directory) eta B (Datuak) | Egunero, 21:00etan, automatikoki | Lehenengoa osoa, hurrengoak inkrementalak | F diskoa (Babeskopiak-F, RAID-etik kanpo) |
+| B (Datuak) | Astero, Ostiraletan 12:00etan automatikoki | Osoa | Bezeroa1eko babeskopiak karpeta (beste ekipo bat) |
+
+40 GB-ko disko berri bat gehitu dugu babeskopientzat (Babeskopiak-F). RAIDetik kanpo dagoen disko bat da: RAIDeko disko batek huts egiten badu, kopiak ez dira galtzen.
+
+F: bolumena sortu dugu disko berrian. Kopiak bertan gordeko dira, datuetatik (B:, RAID 5) bereizita, disko fisiko batean.
+
+![Windows Server Backup instalatzen](VirtualBoxVM_q2p8PeoP5s.png)
+Windows Server Backup ezaugarria instalatu dugu, zerbitzariaren babeskopiak egiteko eta programatzeko.
+
+![Kopia konfigurazioa](VirtualBoxVM_NkmwqvKSbT.jpg)
+Kopian zerbitzari osoa (sistema eta Active Directory) eta B: datuen bolumena sartu ditugu. Horrela fitxategi bat edo zerbitzari osoa berreskura daiteke.
+
+![Kopia programatua](VirtualBoxVM_kD6xUgI09J.jpg)
+Kopia egunero 21:00etan egingo da automatikoki, F: diskoan.
+
+Lehenengo kopia ondo egin da, eta hurrengoa automatikoki programatuta dago.
+
+![Babeskopiak karpeta Bezeroa1](VirtualBoxVM_sfQEx8KjlU.png)
+Bezeroa1 ekipoan Babeskopiak karpeta partekatu dugu, domeinuko administratzaileek bakarrik idatz dezaten. Kopia beste ekipo batean egoteak zerbitzaria hondatzen bada ere datuak babesten ditu.
+
+![Programatutako ataza](VirtualBoxVM_Z3stqgExTQ.png)
+Programatutako ataza: astero, ostiraletan 12:00etan, wbadmin komandoak B: bolumenaren kopia egiten du Bezeroa1eko karpeta partekatuan.
+
+![Ataza ondo egin da](VirtualBoxVM_lRIhS9xhKU.jpg)
+Ataza eskuz exekutatu dugu probatzeko, eta emaitza «La operación se completó correctamente» da: kopia ondo egin da.
+
+Asteroko kopia ondo egin da: Bezeroa1 ekipoan WindowsImageBackup karpeta agertu da zerbitzariaren datuekin.
+
+Proba: berreskuratze-proba.txt fitxategia ezabatu dugu eta zakarrontzia hustu dugu. Fitxategia galduta dago.
+
+![Recuperar progreso](VirtualBoxVM_RGFE0VKoAc.jpg)
+Fitxategia babeskopiatik berreskuratu dugu, Windows Server Backup-en Recuperar aukerarekin.
+
+![Berreskuratze proba](VirtualBoxVM_7a8JmXhPEe.png)
+Fitxategia bere tokian dago berriro eta edukia osorik dago. Berreskuratze-probak ondo funtzionatu du.
+
+![Rendimiento más rápido](VirtualBoxVM_yCcK3qCetp.jpg)
+Babeskopia mota: Rendimiento más rápido aukeratu dugu, hau da, kopia inkrementalak. Lehenengo kopia osoa da, eta hurrengoetan aldatutakoa bakarrik gordetzen da, azkarrago eta leku gutxiagorekin.
+
+Hondamendi-prozedura:
+* Fitxategi bat ezabatzen bada: Windows Server Backup -> Recuperar -> Archivos y carpetas -> azken kopia aukeratu eta fitxategia bere tokira berreskuratu.
+* RAIDeko disko bat hondatzen bada: RAID 5ek datuak mantentzen ditu. Diskoa aldatu eta Administración de discos-en Reparar volumen egin (2. pausoan probatu dugu).
+* Zerbitzari osoa hondatzen bada: Windows Server ISOarekin abiarazi -> Reparar el equipo -> Recuperación de imagen del sistema -> F: diskoko azken kopia aukeratu. Sistema eta Active Directory berreskuratzen dira.
+* F: diskoa ere galtzen bada: Bezeroa1eko asteroko kopiatik datuak berreskuratu.
+
+![0xFFFFFFFD errorea](VirtualBoxVM_kTme63elMi.jpg)
+Arazoak: Asteroko atazak 0xFFFFFFFD errorea eman zuen lehen aldian. net view \\Bezeroa1 komandoarekin ikusi genuen Bezeroa1ek ez zuela karpeta partekaturik. Partekatu ondoren, ataza ondo exekutatu da.
+
+![WSUS rola instalatzen](VirtualBoxVM_hELgTKXnbW.jpg)
+WSUS rola instalatu dugu, domeinuko ekipoen eguneratzeak zerbitzaritik kudeatzeko.
+
+Eguneratzeak ez ditugu zerbitzarian gordetzen, lekua aurrezteko. Bezeroek Microsoft Update-tik deskargatzen dituzte, baina WSUSek onartutakoak bakarrik instalatzen dituzte.
+
+![Windows 11 produktua](VirtualBoxVM_rXc0QYhKim.jpg)
+Windows 11 eguneratzeak bakarrik sinkronizatzen ditugu, gure bezeroek sistema eragile hori dutelako. Horrela sinkronizazioa azkarragoa da.
+
+Eguneratze kritikoak eta segurtasunekoak bakarrik kudeatzen ditugu, garrantzitsuenak direlako.
+
+Sinkronizazioa automatikoa da: egunero 03:00etan zerbitzariak Microsoftekin sinkronizatzen ditu eguneratze berriak.
+
+![Lehenengo sinkronizazioa](VirtualBoxVM_o5749wfBII.jpg)
+Lehenengo sinkronizazioa ondo amaitu da.
+
+Bi talde sortu ditugu: Proba (lehenik hemen probatzen ditugu eguneratzeak, Bezeroa1ekin) eta Bezeroak (gainerako ekipoak). Horrela eguneratze batek arazoak ematen baditu, ekipo bakarrari eragiten dio.
+
+![WSUS 8530](VirtualBoxVM_sBbRUM7XG2.jpg)
+Bezeroei esaten diegu eguneratzeak gure WSUS zerbitzaritik (8530 ataka) hartu behar dituztela, eta ez zuzenean Microsoftetik.
+
+![Windows Update politikak](VirtualBoxVM_3SbZ4jNZ1q.jpg)
+Eguneratzeak automatikoki deskargatzen dira, baina erabiltzaileari abisatzen zaio instalatu aurretik, lanean ari den bitartean ekipoa ez berrabiarazteko.
+
+![gpresult WSUS-Bezeroak](VirtualBoxVM_vQBLvRDXyq.png)
+gpresult /r komandoarekin egiaztatu dugu Bezeroa1ek WSUS-Bezeroak GPOa jaso duela.
+
+Bezeroa1eko Windows Updaten ikusten da ezarpen batzuk «erakundearen direktibak» kudeatzen dituela: WSUS-Bezeroak GPOa aplikatuta dago.
+
+![Proba taldea WSUS](VirtualBoxVM_v1tSB8OEjc.jpg)
+Bezeroak WSUS kontsolan agertzen dira. Bezeroa1 Proba taldean sartu dugu eta Bezeroa2 Bezeroak taldean. Bezeroa1ek egoera-txostena bidali dio zerbitzariari: ez du eguneratze-akatsik.
+
+![KB5143579 onartuta](VirtualBoxVM_LtiVjh4sdS.jpg)
+2026-12ko Windows 11 (x64) eguneratze metatua onartu dugu Proba taldearentzat (KB5143579, «Aprobada para instalación»). Ondo badabil, gero Bezeroak taldearentzat onartuko genuke.
+
+![WSUS egoera](VirtualBoxVM_WHBiAHeNA1.jpg)
+![Windows Update Bezeroa1](VirtualBoxVM_I3pVnM4weC.png)
+WSUS kontsolan ikusten da Bezeroa1ek eguneratze hau instalatuta duela (Equipos instalados: 1, eta ez dago eguneratzea behar duen ekiporik). Bezeroak zerbitzariari bidaltzen dio bere egoera.
+```[cite: 148]
