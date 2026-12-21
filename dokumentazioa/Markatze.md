@@ -1,7 +1,4 @@
----
-layout: page
-title: Markatze
----
+
 # Webgunea - Proiektuaren Dokumentazioa
 
 ## 1. Sarrera eta karpeten egitura
