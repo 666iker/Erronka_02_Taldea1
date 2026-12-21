@@ -1,4 +1,3 @@
-# Erronka 02 - Taldea 1
 
 Aukeratu norantz joan nahi duzun:
 
